@@ -18,13 +18,15 @@ Name | Type | Description | Notes
 **cardPresent** | **boolean** | Indicates whether the card was present when the transaction was created. | [optional] [default to undefined]
 **paymentMethod** | **string** | The payment method used, one of: Manual, Swipe, Contactless, ChipAndPin, Stored, Other. | [optional] [default to undefined]
 **digitalWallet** | **string** | The type of digital wallet used, one of: Google, Apple, Other. | [optional] [default to undefined]
-**cardVerificationData** | [**CardTransactionAttributesCardVerificationData**](CardTransactionAttributesCardVerificationData.md) |  | [optional] [default to undefined]
+**cardVerificationData** | [**PurchaseAuthorizationRequestAttributesCardVerificationData**](PurchaseAuthorizationRequestAttributesCardVerificationData.md) |  | [optional] [default to undefined]
 **cardNetwork** | **string** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. | [optional] [default to undefined]
 **healthcareAmounts** | [**HealthcareAmountsType**](HealthcareAmountsType.md) | IIAS related data for FSA/HRA enabled cards. | [optional] [default to undefined]
-**tags** | **{ [key: string]: any; }** | Optional, See Tags. If specified when approving the authorization request. | [default to undefined]
+**tags** | **{ [key: string]: any; }** | See Tags. If specified when approving the authorization request. | [optional] [default to undefined]
 **cashWithdrawalAmount** | **number** | Cash withdrawal amount | [optional] [default to undefined]
 **currencyConversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. | [optional] [default to undefined]
 **isInternational** | **boolean** | Indicates whether the transaction is international. | [optional] [default to undefined]
+**_3ds** | [**PurchaseAuthorizationRequestAttributes3ds**](PurchaseAuthorizationRequestAttributes3ds.md) |  | [optional] [default to undefined]
+**device** | [**PurchaseAuthorizationRequestAttributesDevice**](PurchaseAuthorizationRequestAttributesDevice.md) |  | [optional] [default to undefined]
 
 ## Example
 
@@ -52,6 +54,8 @@ const instance: PurchaseAuthorizationRequestAttributes = {
     cashWithdrawalAmount,
     currencyConversion,
     isInternational,
+    _3ds,
+    device,
 };
 ```
 

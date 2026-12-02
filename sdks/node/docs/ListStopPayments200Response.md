@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**Array&lt;CheckStopPayment&gt;**](CheckStopPayment.md) |  | [default to undefined]
+**data** | [**Array&lt;ListStopPayments200ResponseDataInner&gt;**](ListStopPayments200ResponseDataInner.md) |  | [default to undefined]
 
 ## Example
 

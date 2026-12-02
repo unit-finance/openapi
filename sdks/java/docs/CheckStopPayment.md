@@ -20,6 +20,7 @@
 | Name | Value |
 |---- | -----|
 | CHECK_STOP_PAYMENT | &quot;checkStopPayment&quot; |
+| STOP_PAYMENT | &quot;stopPayment&quot; |
 
 
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **type** | **str** |  | 
 **id** | **str** |  | 
 **attributes** | [**AtmAuthorizationRequestAttributes**](AtmAuthorizationRequestAttributes.md) |  | 
-**relationships** | [**AtmAuthorizationRequestRelationships**](AtmAuthorizationRequestRelationships.md) |  | [optional] 
+**relationships** | [**ATMTransactionRelationships**](ATMTransactionRelationships.md) |  | [optional] 
 
 ## Example
 

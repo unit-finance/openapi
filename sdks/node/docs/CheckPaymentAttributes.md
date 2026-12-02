@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **expirationDate** | **string** | check expiration date, formatted YYYY-MM--DD, e.g \&quot;2020-05-01\&quot;. | [optional] [default to undefined]
 **expectedDelivery** | **string** | check expected delivery date, formatted YYYY-MM--DD, e.g \&quot;2020-05-01\&quot;. | [optional] [default to undefined]
 **sendAt** | **string** | The date and time in which the check is to be sent. | [optional] [default to undefined]
-**counterparty** | [**CheckPaymentCounterpartyType**](CheckPaymentCounterpartyType.md) | The receiving party of the check. | [default to undefined]
+**counterparty** | [**CheckPaymentCounterpartyType**](CheckPaymentCounterpartyType.md) | The receiving party of the check. Omitted on some inbound check payments. | [optional] [default to undefined]
 **memo** | **string** | Text included on the memo line of the check. | [optional] [default to undefined]
 
 ## Example

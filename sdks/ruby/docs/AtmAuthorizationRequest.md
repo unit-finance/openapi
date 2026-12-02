@@ -7,7 +7,7 @@
 | **type** | **String** |  |  |
 | **id** | **String** |  |  |
 | **attributes** | [**AtmAuthorizationRequestAttributes**](AtmAuthorizationRequestAttributes.md) |  |  |
-| **relationships** | [**AtmAuthorizationRequestRelationships**](AtmAuthorizationRequestRelationships.md) |  | [optional] |
+| **relationships** | [**ATMTransactionRelationships**](ATMTransactionRelationships.md) |  | [optional] |
 
 ## Example
 

@@ -62,7 +62,6 @@ docs/ArchiveCustomerDataAttributes.md
 docs/ArchiveCustomerRequest.md
 docs/AtmAuthorizationRequest.md
 docs/AtmAuthorizationRequestAttributes.md
-docs/AtmAuthorizationRequestRelationships.md
 docs/Authorization.md
 docs/AuthorizationAttributes.md
 docs/AuthorizationCardFraudCase.md
@@ -585,6 +584,7 @@ docs/ListRepayments200ResponseDataInner.md
 docs/ListRewards200Response.md
 docs/ListStatements200Response.md
 docs/ListStopPayments200Response.md
+docs/ListStopPayments200ResponseDataInner.md
 docs/ListStoreLocations200Response.md
 docs/ListTaxForms200Response.md
 docs/ListTransactions200Response.md
@@ -632,6 +632,9 @@ docs/PositivePayApi.md
 docs/ProductType.md
 docs/PurchaseAuthorizationRequest.md
 docs/PurchaseAuthorizationRequestAttributes.md
+docs/PurchaseAuthorizationRequestAttributes3ds.md
+docs/PurchaseAuthorizationRequestAttributesCardVerificationData.md
+docs/PurchaseAuthorizationRequestAttributesDevice.md
 docs/PurchaseAuthorizationRequestRelationships.md
 docs/PurchaseTransaction.md
 docs/PurchaseTransactionAttributes.md
@@ -754,6 +757,8 @@ docs/TaxFormAttributes.md
 docs/TaxFormRelationships.md
 docs/TaxFormsApi.md
 docs/ToManyRelationship.md
+docs/TotalAccruedInterest.md
+docs/TotalAccruedInterestAttributes.md
 docs/TotalAccruedInterestType.md
 docs/Transaction.md
 docs/TransactionCardFraudCase.md

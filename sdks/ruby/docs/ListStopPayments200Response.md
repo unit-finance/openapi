@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **data** | [**Array&lt;CheckStopPayment&gt;**](CheckStopPayment.md) |  |  |
+| **data** | [**Array&lt;ListStopPayments200ResponseDataInner&gt;**](ListStopPayments200ResponseDataInner.md) |  |  |
 
 ## Example
 

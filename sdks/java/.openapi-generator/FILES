@@ -57,7 +57,6 @@ docs/ArchiveCustomerDataAttributes.md
 docs/ArchiveCustomerRequest.md
 docs/AtmAuthorizationRequest.md
 docs/AtmAuthorizationRequestAttributes.md
-docs/AtmAuthorizationRequestRelationships.md
 docs/Authorization.md
 docs/AuthorizationAttributes.md
 docs/AuthorizationCardFraudCase.md
@@ -580,6 +579,7 @@ docs/ListRepayments200ResponseDataInner.md
 docs/ListRewards200Response.md
 docs/ListStatements200Response.md
 docs/ListStopPayments200Response.md
+docs/ListStopPayments200ResponseDataInner.md
 docs/ListStoreLocations200Response.md
 docs/ListTaxForms200Response.md
 docs/ListTransactions200Response.md
@@ -627,6 +627,9 @@ docs/PositivePayApi.md
 docs/ProductType.md
 docs/PurchaseAuthorizationRequest.md
 docs/PurchaseAuthorizationRequestAttributes.md
+docs/PurchaseAuthorizationRequestAttributes3ds.md
+docs/PurchaseAuthorizationRequestAttributesCardVerificationData.md
+docs/PurchaseAuthorizationRequestAttributesDevice.md
 docs/PurchaseAuthorizationRequestRelationships.md
 docs/PurchaseTransaction.md
 docs/PurchaseTransactionAttributes.md
@@ -749,6 +752,8 @@ docs/TaxFormAttributes.md
 docs/TaxFormRelationships.md
 docs/TaxFormsApi.md
 docs/ToManyRelationship.md
+docs/TotalAccruedInterest.md
+docs/TotalAccruedInterestAttributes.md
 docs/TotalAccruedInterestType.md
 docs/Transaction.md
 docs/TransactionCardFraudCase.md
@@ -965,7 +970,6 @@ src/main/java/com/unit/finance/sdk/model/ArchiveCustomerDataAttributes.java
 src/main/java/com/unit/finance/sdk/model/ArchiveCustomerRequest.java
 src/main/java/com/unit/finance/sdk/model/AtmAuthorizationRequest.java
 src/main/java/com/unit/finance/sdk/model/AtmAuthorizationRequestAttributes.java
-src/main/java/com/unit/finance/sdk/model/AtmAuthorizationRequestRelationships.java
 src/main/java/com/unit/finance/sdk/model/Authorization.java
 src/main/java/com/unit/finance/sdk/model/AuthorizationAttributes.java
 src/main/java/com/unit/finance/sdk/model/AuthorizationCardFraudCase.java
@@ -1468,6 +1472,7 @@ src/main/java/com/unit/finance/sdk/model/ListRepayments200ResponseDataInner.java
 src/main/java/com/unit/finance/sdk/model/ListRewards200Response.java
 src/main/java/com/unit/finance/sdk/model/ListStatements200Response.java
 src/main/java/com/unit/finance/sdk/model/ListStopPayments200Response.java
+src/main/java/com/unit/finance/sdk/model/ListStopPayments200ResponseDataInner.java
 src/main/java/com/unit/finance/sdk/model/ListStoreLocations200Response.java
 src/main/java/com/unit/finance/sdk/model/ListTaxForms200Response.java
 src/main/java/com/unit/finance/sdk/model/ListTransactions200Response.java
@@ -1513,6 +1518,9 @@ src/main/java/com/unit/finance/sdk/model/PinStatusAttributes.java
 src/main/java/com/unit/finance/sdk/model/ProductType.java
 src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequest.java
 src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequestAttributes.java
+src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequestAttributes3ds.java
+src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequestAttributesCardVerificationData.java
+src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequestAttributesDevice.java
 src/main/java/com/unit/finance/sdk/model/PurchaseAuthorizationRequestRelationships.java
 src/main/java/com/unit/finance/sdk/model/PurchaseTransaction.java
 src/main/java/com/unit/finance/sdk/model/PurchaseTransactionAttributes.java
@@ -1628,6 +1636,8 @@ src/main/java/com/unit/finance/sdk/model/TaxForm.java
 src/main/java/com/unit/finance/sdk/model/TaxFormAttributes.java
 src/main/java/com/unit/finance/sdk/model/TaxFormRelationships.java
 src/main/java/com/unit/finance/sdk/model/ToManyRelationship.java
+src/main/java/com/unit/finance/sdk/model/TotalAccruedInterest.java
+src/main/java/com/unit/finance/sdk/model/TotalAccruedInterestAttributes.java
 src/main/java/com/unit/finance/sdk/model/TotalAccruedInterestType.java
 src/main/java/com/unit/finance/sdk/model/Transaction.java
 src/main/java/com/unit/finance/sdk/model/TransactionCardFraudCase.java

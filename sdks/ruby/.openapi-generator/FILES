@@ -60,7 +60,6 @@ docs/ArchiveCustomerDataAttributes.md
 docs/ArchiveCustomerRequest.md
 docs/AtmAuthorizationRequest.md
 docs/AtmAuthorizationRequestAttributes.md
-docs/AtmAuthorizationRequestRelationships.md
 docs/Authorization.md
 docs/AuthorizationAttributes.md
 docs/AuthorizationCardFraudCase.md
@@ -583,6 +582,7 @@ docs/ListRepayments200ResponseDataInner.md
 docs/ListRewards200Response.md
 docs/ListStatements200Response.md
 docs/ListStopPayments200Response.md
+docs/ListStopPayments200ResponseDataInner.md
 docs/ListStoreLocations200Response.md
 docs/ListTaxForms200Response.md
 docs/ListTransactions200Response.md
@@ -630,6 +630,9 @@ docs/PositivePayApi.md
 docs/ProductType.md
 docs/PurchaseAuthorizationRequest.md
 docs/PurchaseAuthorizationRequestAttributes.md
+docs/PurchaseAuthorizationRequestAttributes3ds.md
+docs/PurchaseAuthorizationRequestAttributesCardVerificationData.md
+docs/PurchaseAuthorizationRequestAttributesDevice.md
 docs/PurchaseAuthorizationRequestRelationships.md
 docs/PurchaseTransaction.md
 docs/PurchaseTransactionAttributes.md
@@ -752,6 +755,8 @@ docs/TaxFormAttributes.md
 docs/TaxFormRelationships.md
 docs/TaxFormsApi.md
 docs/ToManyRelationship.md
+docs/TotalAccruedInterest.md
+docs/TotalAccruedInterestAttributes.md
 docs/TotalAccruedInterestType.md
 docs/Transaction.md
 docs/TransactionCardFraudCase.md
@@ -949,7 +954,6 @@ lib/unit_openapi_ruby_sdk/models/archive_customer_data_attributes.rb
 lib/unit_openapi_ruby_sdk/models/archive_customer_request.rb
 lib/unit_openapi_ruby_sdk/models/atm_authorization_request.rb
 lib/unit_openapi_ruby_sdk/models/atm_authorization_request_attributes.rb
-lib/unit_openapi_ruby_sdk/models/atm_authorization_request_relationships.rb
 lib/unit_openapi_ruby_sdk/models/atm_location.rb
 lib/unit_openapi_ruby_sdk/models/atm_location_attributes.rb
 lib/unit_openapi_ruby_sdk/models/atm_transaction.rb
@@ -1457,6 +1461,7 @@ lib/unit_openapi_ruby_sdk/models/list_repayments200_response_data_inner.rb
 lib/unit_openapi_ruby_sdk/models/list_rewards200_response.rb
 lib/unit_openapi_ruby_sdk/models/list_statements200_response.rb
 lib/unit_openapi_ruby_sdk/models/list_stop_payments200_response.rb
+lib/unit_openapi_ruby_sdk/models/list_stop_payments200_response_data_inner.rb
 lib/unit_openapi_ruby_sdk/models/list_store_locations200_response.rb
 lib/unit_openapi_ruby_sdk/models/list_tax_forms200_response.rb
 lib/unit_openapi_ruby_sdk/models/list_transactions200_response.rb
@@ -1502,6 +1507,9 @@ lib/unit_openapi_ruby_sdk/models/pin_status_attributes.rb
 lib/unit_openapi_ruby_sdk/models/product_type.rb
 lib/unit_openapi_ruby_sdk/models/purchase_authorization_request.rb
 lib/unit_openapi_ruby_sdk/models/purchase_authorization_request_attributes.rb
+lib/unit_openapi_ruby_sdk/models/purchase_authorization_request_attributes3ds.rb
+lib/unit_openapi_ruby_sdk/models/purchase_authorization_request_attributes_card_verification_data.rb
+lib/unit_openapi_ruby_sdk/models/purchase_authorization_request_attributes_device.rb
 lib/unit_openapi_ruby_sdk/models/purchase_authorization_request_relationships.rb
 lib/unit_openapi_ruby_sdk/models/purchase_transaction.rb
 lib/unit_openapi_ruby_sdk/models/purchase_transaction_attributes.rb
@@ -1617,6 +1625,8 @@ lib/unit_openapi_ruby_sdk/models/tax_form.rb
 lib/unit_openapi_ruby_sdk/models/tax_form_attributes.rb
 lib/unit_openapi_ruby_sdk/models/tax_form_relationships.rb
 lib/unit_openapi_ruby_sdk/models/to_many_relationship.rb
+lib/unit_openapi_ruby_sdk/models/total_accrued_interest.rb
+lib/unit_openapi_ruby_sdk/models/total_accrued_interest_attributes.rb
 lib/unit_openapi_ruby_sdk/models/total_accrued_interest_type.rb
 lib/unit_openapi_ruby_sdk/models/transaction.rb
 lib/unit_openapi_ruby_sdk/models/transaction_card_fraud_case.rb

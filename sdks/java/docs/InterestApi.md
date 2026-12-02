@@ -9,7 +9,7 @@ All URIs are relative to *https://api.s.unit.sh*
 
 <a id="getTotalAccruedInterest"></a>
 # **getTotalAccruedInterest**
-> GetTotalAccruedInterest200Response getTotalAccruedInterest(filterAccountId, filterSince, filterUntil, filterSinceInterestMonth, filterUntilInterestMonth)
+> GetTotalAccruedInterest200Response getTotalAccruedInterest(filterAccountId, filterCustomerId, filterSince, filterUntil, filterSinceInterestMonth, filterUntilInterestMonth)
 
 Get total accrued interest
 
@@ -36,12 +36,13 @@ public class Example {
 
     InterestApi apiInstance = new InterestApi(defaultClient);
     String filterAccountId = "filterAccountId_example"; // String | Optional. Filters the results by the specified account id.
-    String filterSince = "filterSince_example"; // String | Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z
-    String filterUntil = "filterUntil_example"; // String | Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z
+    String filterCustomerId = "filterCustomerId_example"; // String | Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner's total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token's scope. A customer in scope with no owned accounts returns a total of 0.
+    OffsetDateTime filterSince = OffsetDateTime.now(); // OffsetDateTime | Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z
+    OffsetDateTime filterUntil = OffsetDateTime.now(); // OffsetDateTime | Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z
     String filterSinceInterestMonth = "filterSinceInterestMonth_example"; // String | Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03
     String filterUntilInterestMonth = "filterUntilInterestMonth_example"; // String | Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07
     try {
-      GetTotalAccruedInterest200Response result = apiInstance.getTotalAccruedInterest(filterAccountId, filterSince, filterUntil, filterSinceInterestMonth, filterUntilInterestMonth);
+      GetTotalAccruedInterest200Response result = apiInstance.getTotalAccruedInterest(filterAccountId, filterCustomerId, filterSince, filterUntil, filterSinceInterestMonth, filterUntilInterestMonth);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling InterestApi#getTotalAccruedInterest");
@@ -59,8 +60,9 @@ public class Example {
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **filterAccountId** | **String**| Optional. Filters the results by the specified account id. | [optional] |
-| **filterSince** | **String**| Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z | [optional] |
-| **filterUntil** | **String**| Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z | [optional] |
+| **filterCustomerId** | **String**| Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner&#39;s total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token&#39;s scope. A customer in scope with no owned accounts returns a total of 0. | [optional] |
+| **filterSince** | **OffsetDateTime**| Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z | [optional] |
+| **filterUntil** | **OffsetDateTime**| Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z | [optional] |
 | **filterSinceInterestMonth** | **String**| Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03 | [optional] |
 | **filterUntilInterestMonth** | **String**| Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07 | [optional] |
 

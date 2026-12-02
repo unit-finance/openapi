@@ -23,13 +23,15 @@ const configuration = new Configuration();
 const apiInstance = new InterestApi(configuration);
 
 let filterAccountId: string; //Optional. Filters the results by the specified account id. (optional) (default to undefined)
-let filterSince: string; //Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z (optional) (default to undefined)
-let filterUntil: string; //Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z (optional) (default to undefined)
+let filterCustomerId: string; //Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner\'s total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token\'s scope. A customer in scope with no owned accounts returns a total of 0. (optional) (default to undefined)
+let filterSince: string; //Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z (optional) (default to undefined)
+let filterUntil: string; //Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z (optional) (default to undefined)
 let filterSinceInterestMonth: string; //Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03 (optional) (default to undefined)
 let filterUntilInterestMonth: string; //Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07 (optional) (default to undefined)
 
 const { status, data } = await apiInstance.getTotalAccruedInterest(
     filterAccountId,
+    filterCustomerId,
     filterSince,
     filterUntil,
     filterSinceInterestMonth,
@@ -42,8 +44,9 @@ const { status, data } = await apiInstance.getTotalAccruedInterest(
 |Name | Type | Description  | Notes|
 |------------- | ------------- | ------------- | -------------|
 | **filterAccountId** | [**string**] | Optional. Filters the results by the specified account id. | (optional) defaults to undefined|
-| **filterSince** | [**string**] | Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z | (optional) defaults to undefined|
-| **filterUntil** | [**string**] | Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z | (optional) defaults to undefined|
+| **filterCustomerId** | [**string**] | Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner\&#39;s total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token\&#39;s scope. A customer in scope with no owned accounts returns a total of 0. | (optional) defaults to undefined|
+| **filterSince** | [**string**] | Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z | (optional) defaults to undefined|
+| **filterUntil** | [**string**] | Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z | (optional) defaults to undefined|
 | **filterSinceInterestMonth** | [**string**] | Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03 | (optional) defaults to undefined|
 | **filterUntilInterestMonth** | [**string**] | Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07 | (optional) defaults to undefined|
 

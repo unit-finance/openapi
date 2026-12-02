@@ -45,7 +45,8 @@ UnitFinanceSdk::CreateStopPayment201ResponseData.openapi_discriminator_mapping
 # =>
 # {
 #   :'achStopPayment' => :'ACHStopPayment',
-#   :'checkStopPayment' => :'CheckStopPayment'
+#   :'checkStopPayment' => :'CheckStopPayment',
+#   :'stopPayment' => :'CheckStopPayment'
 # }
 ```
 

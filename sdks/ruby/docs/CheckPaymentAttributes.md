@@ -26,7 +26,7 @@
 | **expiration_date** | **Date** | check expiration date, formatted YYYY-MM--DD, e.g \&quot;2020-05-01\&quot;. | [optional] |
 | **expected_delivery** | **Date** | check expected delivery date, formatted YYYY-MM--DD, e.g \&quot;2020-05-01\&quot;. | [optional] |
 | **send_at** | **Time** | The date and time in which the check is to be sent. | [optional] |
-| **counterparty** | [**CheckPaymentCounterpartyType**](CheckPaymentCounterpartyType.md) | The receiving party of the check. |  |
+| **counterparty** | [**CheckPaymentCounterpartyType**](CheckPaymentCounterpartyType.md) | The receiving party of the check. Omitted on some inbound check payments. | [optional] |
 | **memo** | **String** | Text included on the memo line of the check. | [optional] |
 
 ## Example
