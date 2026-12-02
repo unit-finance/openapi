@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**TotalAccruedInterestType**](TotalAccruedInterestType.md) | The requested resource after the operation was completed. |  |
+|**data** | [**TotalAccruedInterest**](TotalAccruedInterest.md) | The requested resource after the operation was completed. |  |
 
 
 

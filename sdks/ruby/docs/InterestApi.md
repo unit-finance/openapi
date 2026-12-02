@@ -29,8 +29,9 @@ end
 api_instance = UnitFinanceSdk::InterestApi.new
 opts = {
   filter_account_id: 'filter_account_id_example', # String | Optional. Filters the results by the specified account id.
-  filter_since: 'filter_since_example', # String | Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z
-  filter_until: 'filter_until_example', # String | Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z
+  filter_customer_id: 'filter_customer_id_example', # String | Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner's total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token's scope. A customer in scope with no owned accounts returns a total of 0.
+  filter_since: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z
+  filter_until: Time.parse('2013-10-20T19:20:30+01:00'), # Time | Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z
   filter_since_interest_month: 'filter_since_interest_month_example', # String | Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03
   filter_until_interest_month: 'filter_until_interest_month_example' # String | Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07
 }
@@ -67,8 +68,9 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **filter_account_id** | **String** | Optional. Filters the results by the specified account id. | [optional] |
-| **filter_since** | **String** | Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z | [optional] |
-| **filter_until** | **String** | Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z | [optional] |
+| **filter_customer_id** | **String** | Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner&#39;s total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token&#39;s scope. A customer in scope with no owned accounts returns a total of 0. | [optional] |
+| **filter_since** | **Time** | Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z | [optional] |
+| **filter_until** | **Time** | Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z | [optional] |
 | **filter_since_interest_month** | **String** | Optional. Filters the accrued interest *after* the specified month. e.g. 2024-03 | [optional] |
 | **filter_until_interest_month** | **String** | Optional. Filters the accrued interest *before* the specified month. e.g. 2024-07 | [optional] |
 

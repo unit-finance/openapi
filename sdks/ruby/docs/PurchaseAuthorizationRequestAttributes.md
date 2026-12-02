@@ -17,13 +17,15 @@
 | **card_present** | **Boolean** | Indicates whether the card was present when the transaction was created. | [optional] |
 | **payment_method** | **String** | The payment method used, one of: Manual, Swipe, Contactless, ChipAndPin, Stored, Other. | [optional] |
 | **digital_wallet** | **String** | The type of digital wallet used, one of: Google, Apple, Other. | [optional] |
-| **card_verification_data** | [**CardTransactionAttributesCardVerificationData**](CardTransactionAttributesCardVerificationData.md) |  | [optional] |
+| **card_verification_data** | [**PurchaseAuthorizationRequestAttributesCardVerificationData**](PurchaseAuthorizationRequestAttributesCardVerificationData.md) |  | [optional] |
 | **card_network** | **String** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. | [optional] |
 | **healthcare_amounts** | [**HealthcareAmountsType**](HealthcareAmountsType.md) | IIAS related data for FSA/HRA enabled cards. | [optional] |
-| **tags** | **Hash&lt;String, Object&gt;** | Optional, See Tags. If specified when approving the authorization request. |  |
+| **tags** | **Hash&lt;String, Object&gt;** | See Tags. If specified when approving the authorization request. | [optional] |
 | **cash_withdrawal_amount** | **Integer** | Cash withdrawal amount | [optional] |
 | **currency_conversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. | [optional] |
 | **is_international** | **Boolean** | Indicates whether the transaction is international. | [optional] |
+| **_3ds** | [**PurchaseAuthorizationRequestAttributes3ds**](PurchaseAuthorizationRequestAttributes3ds.md) |  | [optional] |
+| **device** | [**PurchaseAuthorizationRequestAttributesDevice**](PurchaseAuthorizationRequestAttributesDevice.md) |  | [optional] |
 
 ## Example
 
@@ -50,7 +52,9 @@ instance = UnitFinanceSdk::PurchaseAuthorizationRequestAttributes.new(
   tags: null,
   cash_withdrawal_amount: null,
   currency_conversion: null,
-  is_international: null
+  is_international: null,
+  _3ds: null,
+  device: null
 )
 ```
 

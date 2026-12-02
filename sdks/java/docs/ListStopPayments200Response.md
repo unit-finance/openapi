@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**List&lt;CheckStopPayment&gt;**](CheckStopPayment.md) |  |  |
+|**data** | [**List&lt;ListStopPayments200ResponseDataInner&gt;**](ListStopPayments200ResponseDataInner.md) |  |  |
 
 
 

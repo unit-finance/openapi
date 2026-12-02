@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[CheckStopPayment]**](CheckStopPayment.md) |  | 
+**data** | [**List[ListStopPayments200ResponseDataInner]**](ListStopPayments200ResponseDataInner.md) |  | 
 
 ## Example
 

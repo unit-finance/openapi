@@ -1,6 +1,6 @@
 # AtmAuthorizationRequest
 
-`AtmAuthorizationRequest` is a JSON:API resource representing an ATM authorization request. Top-level fields:
+`AtmAuthorizationRequest` is a JSON:API resource, top-level fields:
 
 ## Properties
 
@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **type** | **string** |  | [default to undefined]
 **id** | **string** |  | [default to undefined]
 **attributes** | [**AtmAuthorizationRequestAttributes**](AtmAuthorizationRequestAttributes.md) |  | [default to undefined]
-**relationships** | [**AtmAuthorizationRequestRelationships**](AtmAuthorizationRequestRelationships.md) |  | [optional] [default to undefined]
+**relationships** | [**ATMTransactionRelationships**](ATMTransactionRelationships.md) |  | [optional] [default to undefined]
 
 ## Example
 

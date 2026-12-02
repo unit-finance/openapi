@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**TotalAccruedInterestType**](TotalAccruedInterestType.md) | The requested resource after the operation was completed. | [default to undefined]
+**data** | [**TotalAccruedInterest**](TotalAccruedInterest.md) | The requested resource after the operation was completed. | [default to undefined]
 
 ## Example
 

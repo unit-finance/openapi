@@ -5,15 +5,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**created_at** | **datetime** | The date the resource was created. | 
+**created_at** | **datetime** | The date the authorization request was created. | 
 **amount** | **int** | The amount (cents) of the authorization request. | 
-**status** | **str** | The status of the authorization request. | 
-**outcome** | **str** | What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions. | [optional] 
-**direction** | **str** | The direction of the transaction (Credit or Debit). | 
+**status** | **str** | The status of the authorization request. Either Pending, Approved or Declined. | 
+**partial_approval_allowed** | **bool** | Indicates whether the authorization request supports partial amount approval. | 
+**approved_amount** | **int** | The amount (cents) that was approved. Available only when status is Approved. | [optional] 
+**decline_reason** | **str** | The reason the authorization request was declined. One of AccountClosed, CardExceedsAmountLimit, DoNotHonor, InsufficientFunds, InvalidMerchant, ReferToCardIssuer, RestrictedCard, Timeout, TransactionNotPermittedToCardholder. Available only when status is Declined | [optional] 
+**direction** | **str** | The direction in which the funds flow (either Debit or Credit). | 
 **atm_name** | **str** | The name of the ATM. | 
-**atm_location** | **str** | The location of the ATM. | 
-**surcharge** | **int** | The surcharge amount in cents. | 
-**tags** | **Dict[str, object]** | See Tags. When the authorization request was auto-completed using the timeout strategy, this field may also contain decision_source and timeout_strategy; prefer the outcome attribute for new integrations. | 
+**atm_location** | **str** | The location (city, state, etc.) of the ATM. | [optional] 
+**surcharge** | **float** | The surcharge fee (cents) for the transaction. | 
+**international_service_fee** | **float** | The fee (cents) for international transactions. May be null. | [optional] 
+**card_network** | **str** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. | [optional] 
+**tags** | **Dict[str, object]** | See Tags. | [optional] 
+**currency_conversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. | [optional] 
+**is_international** | **bool** | Indicates whether the transaction is international. | [optional] 
+**outcome** | **str** | What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions. | [optional] 
 
 ## Example
 

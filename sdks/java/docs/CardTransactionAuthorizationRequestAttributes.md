@@ -17,11 +17,15 @@
 |**recurring** | **Boolean** | Indicates whether the authorization is recurring |  |
 |**paymentMethod** | **String** | The payment method used, one of: Manual, Swipe, Contactless, ChipAndPin, Stored, Other. |  [optional] |
 |**digitalWallet** | **String** | The type of digital wallet used, one of: Google, Apple, Other. |  [optional] |
-|**cardVerificationData** | [**CardTransactionAttributesCardVerificationData**](CardTransactionAttributesCardVerificationData.md) |  |  [optional] |
+|**cardVerificationData** | [**PurchaseAuthorizationRequestAttributesCardVerificationData**](PurchaseAuthorizationRequestAttributesCardVerificationData.md) |  |  [optional] |
 |**cardNetwork** | **String** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. |  [optional] |
-|**tags** | **Map&lt;String, Object&gt;** | Optional, See Tags. If specified when approving the authorization request. |  |
+|**tags** | **Map&lt;String, Object&gt;** | See Tags. If specified when approving the authorization request. |  [optional] |
 |**currencyConversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. |  [optional] |
 |**isInternational** | **Boolean** | Indicates whether the transaction is international. |  [optional] |
+|**outcome** | **String** | What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions. |  [optional] |
+|**direction** | **String** | The direction of the transaction (Credit or Debit). |  |
+|**_3ds** | [**PurchaseAuthorizationRequestAttributes3ds**](PurchaseAuthorizationRequestAttributes3ds.md) |  |  [optional] |
+|**device** | [**PurchaseAuthorizationRequestAttributesDevice**](PurchaseAuthorizationRequestAttributesDevice.md) |  |  [optional] |
 
 
 

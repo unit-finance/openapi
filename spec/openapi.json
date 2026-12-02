@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Unit API",
-    "version": "0.22.0",
+    "version": "0.22.4",
     "description": "JSON:API-compliant banking API.",
     "license": {
       "name": "Proprietary",
@@ -12953,21 +12953,32 @@
             }
           },
           {
+            "name": "filter[customerId]",
+            "in": "query",
+            "required": false,
+            "description": "Optional. Filters the results by the specified customer id. When provided, the total includes accrued interest for accounts owned by that customer. Combined with filter[accountId], only that account is included if the customer owns it. For a joint account, each co-owner's total includes the full account-level accrued interest. Returns HTTP 404 if the customer does not exist or is outside the token's scope. A customer in scope with no owned accounts returns a total of 0.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "filter[since]",
             "in": "query",
             "required": false,
-            "description": "Optional. Filters the accrued interest *after* the specified date. e.g. 2024-01-13T16:01:19.346Z",
+            "description": "Optional. Filters the accrued interest *after* the specified instant. e.g. 2024-01-13T16:01:19.346Z",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             }
           },
           {
             "name": "filter[until]",
             "in": "query",
             "required": false,
-            "description": "Optional. Filters the account accrued interest *before* the specified date. e.g. 2024-05-06T16:01:00.123Z",
+            "description": "Optional. Filters the account accrued interest *before* the specified instant. e.g. 2024-05-06T16:01:00.123Z",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "date-time"
             }
           },
           {
@@ -13003,7 +13014,7 @@
                     "data": {
                       "allOf": [
                         {
-                          "$ref": "#/components/schemas/TotalAccruedInterestType"
+                          "$ref": "#/components/schemas/TotalAccruedInterest"
                         }
                       ],
                       "description": "The requested resource after the operation was completed."
@@ -15809,7 +15820,8 @@
                         "propertyName": "type",
                         "mapping": {
                           "achStopPayment": "#/components/schemas/ACHStopPayment",
-                          "checkStopPayment": "#/components/schemas/CheckStopPayment"
+                          "checkStopPayment": "#/components/schemas/CheckStopPayment",
+                          "stopPayment": "#/components/schemas/CheckStopPayment"
                         }
                       }
                     }
@@ -16032,7 +16044,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of check stop payments resources.",
+            "description": "Array of checkStopPayment and achStopPayment resources.",
             "content": {
               "application/vnd.api+json": {
                 "schema": {
@@ -16044,7 +16056,22 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/CheckStopPayment"
+                        "oneOf": [
+                          {
+                            "$ref": "#/components/schemas/CheckStopPayment"
+                          },
+                          {
+                            "$ref": "#/components/schemas/ACHStopPayment"
+                          }
+                        ],
+                        "discriminator": {
+                          "propertyName": "type",
+                          "mapping": {
+                            "checkStopPayment": "#/components/schemas/CheckStopPayment",
+                            "stopPayment": "#/components/schemas/CheckStopPayment",
+                            "achStopPayment": "#/components/schemas/ACHStopPayment"
+                          }
+                        }
                       }
                     }
                   }
@@ -20002,6 +20029,43 @@
         },
         "description": "`Account End-Of-Day` is a JSON:API resource, top-level fields:"
       },
+      "TotalAccruedInterest": {
+        "type": "object",
+        "required": [
+          "type",
+          "attributes"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "totalAccruedInterest"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "required": [
+              "amount"
+            ],
+            "properties": {
+              "amount": {
+                "type": "integer",
+                "description": "The total amount of customer accrued interest (in cents)."
+              }
+            }
+          }
+        },
+        "description": "The Total Accrued Interest resource represents the sum of accrued interest for a given period. It is the `data` object returned by Get Total Accrued Interest. The resource has no `id`.",
+        "example": {
+          "type": "totalAccruedInterest",
+          "attributes": {
+            "amount": 1108647
+          }
+        }
+      },
       "TotalAccruedInterestType": {
         "type": "object",
         "required": [
@@ -21876,10 +21940,8 @@
             "required": [
               "storeId",
               "retailerName",
-              "phone",
               "address",
-              "coordinates",
-              "distance"
+              "coordinates"
             ],
             "properties": {
               "storeId": {
@@ -21891,11 +21953,7 @@
                 "description": "Name of the retail store that supports Cash Deposits."
               },
               "phone": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/PhoneType"
-                  }
-                ],
+                "type": "string",
                 "description": "Phone of the retail store."
               },
               "address": {
@@ -21926,10 +21984,7 @@
           "attributes": {
             "storeId": "4385",
             "retailerName": "CVS",
-            "phone": {
-              "countryCode": "1",
-              "number": "5163248587"
-            },
+            "phone": "5163248587",
             "address": {
               "street": "38 Pantigo Rd",
               "city": "East Hampton",
@@ -31565,8 +31620,7 @@
               "updatedAt",
               "status",
               "amount",
-              "description",
-              "counterparty"
+              "description"
             ],
             "properties": {
               "createdAt": {
@@ -31671,7 +31725,7 @@
                     "$ref": "#/components/schemas/CheckPaymentCounterpartyType"
                   }
                 ],
-                "description": "The receiving party of the check."
+                "description": "The receiving party of the check. Omitted on some inbound check payments."
               },
               "memo": {
                 "type": "string",
@@ -33359,8 +33413,7 @@
               "amount",
               "status",
               "partialApprovalAllowed",
-              "recurring",
-              "tags"
+              "recurring"
             ],
             "properties": {
               "createdAt": {
@@ -33444,10 +33497,23 @@
               },
               "cardVerificationData": {
                 "type": "object",
+                "description": "Verification data captured at the time of authorization.",
                 "properties": {
                   "verificationMethod": {
                     "type": "string",
                     "description": "The verification method used, one of: Address, CVV2, AddressAndCVV2."
+                  },
+                  "cardholderVerificationMethod": {
+                    "type": "string",
+                    "description": "Single-character Visa cardholder verification method code."
+                  },
+                  "avsResult": {
+                    "type": "string",
+                    "description": "Address Verification Service (AVS) result. Single character: A (street matches, zip does not), N (no match), R (retry), U (unable to verify), Y (full match), Z (zip matches, street does not)."
+                  },
+                  "cvv2Result": {
+                    "type": "string",
+                    "description": "Card Verification Value 2 (CVV2) result. Single character: M (match), N (no match), P (not performed), S (system error), U (unable to verify)."
                   }
                 }
               },
@@ -33466,7 +33532,7 @@
               "tags": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "Optional, See Tags. If specified when approving the authorization request."
+                "description": "See Tags. If specified when approving the authorization request."
               },
               "cashWithdrawalAmount": {
                 "type": "integer",
@@ -33483,6 +33549,30 @@
               "isInternational": {
                 "type": "boolean",
                 "description": "Indicates whether the transaction is international."
+              },
+              "3ds": {
+                "type": "object",
+                "description": "3-D Secure (3DS) data for the transaction.",
+                "properties": {
+                  "3dsIndicator": {
+                    "type": "string",
+                    "description": "Single-character Visa 3DS transaction-level indicator from the risk data field."
+                  },
+                  "cavvType": {
+                    "type": "string",
+                    "description": "Cardholder Authentication Verification Value (CAVV) type code."
+                  }
+                }
+              },
+              "device": {
+                "type": "object",
+                "description": "Device information associated with the transaction.",
+                "properties": {
+                  "consumerDeviceIpAddress": {
+                    "type": "string",
+                    "description": "The IP address of the consumer's device at the time of the transaction."
+                  }
+                }
               }
             }
           },
@@ -33587,7 +33677,7 @@
               "status",
               "partialApprovalAllowed",
               "recurring",
-              "tags"
+              "direction"
             ],
             "properties": {
               "createdAt": {
@@ -33659,10 +33749,23 @@
               },
               "cardVerificationData": {
                 "type": "object",
+                "description": "Verification data captured at the time of authorization.",
                 "properties": {
                   "verificationMethod": {
                     "type": "string",
                     "description": "The verification method used, one of: Address, CVV2, AddressAndCVV2."
+                  },
+                  "cardholderVerificationMethod": {
+                    "type": "string",
+                    "description": "Single-character Visa cardholder verification method code."
+                  },
+                  "avsResult": {
+                    "type": "string",
+                    "description": "Address Verification Service (AVS) result. Single character: A (street matches, zip does not), N (no match), R (retry), U (unable to verify), Y (full match), Z (zip matches, street does not)."
+                  },
+                  "cvv2Result": {
+                    "type": "string",
+                    "description": "Card Verification Value 2 (CVV2) result. Single character: M (match), N (no match), P (not performed), S (system error), U (unable to verify)."
                   }
                 }
               },
@@ -33673,7 +33776,7 @@
               "tags": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "Optional, See Tags. If specified when approving the authorization request."
+                "description": "See Tags. If specified when approving the authorization request."
               },
               "currencyConversion": {
                 "allOf": [
@@ -33686,6 +33789,38 @@
               "isInternational": {
                 "type": "boolean",
                 "description": "Indicates whether the transaction is international."
+              },
+              "outcome": {
+                "type": "string",
+                "description": "What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions."
+              },
+              "direction": {
+                "type": "string",
+                "description": "The direction of the transaction (Credit or Debit)."
+              },
+              "3ds": {
+                "type": "object",
+                "description": "3-D Secure (3DS) data for the transaction.",
+                "properties": {
+                  "3dsIndicator": {
+                    "type": "string",
+                    "description": "Single-character Visa 3DS transaction-level indicator from the risk data field."
+                  },
+                  "cavvType": {
+                    "type": "string",
+                    "description": "Cardholder Authentication Verification Value (CAVV) type code."
+                  }
+                }
+              },
+              "device": {
+                "type": "object",
+                "description": "Device information associated with the transaction.",
+                "properties": {
+                  "consumerDeviceIpAddress": {
+                    "type": "string",
+                    "description": "The IP address of the consumer's device at the time of the transaction."
+                  }
+                }
               }
             }
           },
@@ -33785,17 +33920,16 @@
               "createdAt",
               "amount",
               "status",
+              "partialApprovalAllowed",
               "direction",
               "atmName",
-              "atmLocation",
-              "surcharge",
-              "tags"
+              "surcharge"
             ],
             "properties": {
               "createdAt": {
                 "type": "string",
                 "format": "date-time",
-                "description": "The date the resource was created."
+                "description": "The date the authorization request was created."
               },
               "amount": {
                 "type": "integer",
@@ -33803,15 +33937,23 @@
               },
               "status": {
                 "type": "string",
-                "description": "The status of the authorization request."
+                "description": "The status of the authorization request. Either Pending, Approved or Declined."
               },
-              "outcome": {
+              "partialApprovalAllowed": {
+                "type": "boolean",
+                "description": "Indicates whether the authorization request supports partial amount approval."
+              },
+              "approvedAmount": {
+                "type": "integer",
+                "description": "The amount (cents) that was approved. Available only when status is Approved."
+              },
+              "declineReason": {
                 "type": "string",
-                "description": "What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions."
+                "description": "The reason the authorization request was declined. One of AccountClosed, CardExceedsAmountLimit, DoNotHonor, InsufficientFunds, InvalidMerchant, ReferToCardIssuer, RestrictedCard, Timeout, TransactionNotPermittedToCardholder. Available only when status is Declined"
               },
               "direction": {
                 "type": "string",
-                "description": "The direction of the transaction (Credit or Debit)."
+                "description": "The direction in which the funds flow (either Debit or Credit)."
               },
               "atmName": {
                 "type": "string",
@@ -33819,16 +33961,41 @@
               },
               "atmLocation": {
                 "type": "string",
-                "description": "The location of the ATM."
+                "description": "The location (city, state, etc.) of the ATM."
               },
               "surcharge": {
-                "type": "integer",
-                "description": "The surcharge amount in cents."
+                "type": "number",
+                "description": "The surcharge fee (cents) for the transaction."
+              },
+              "internationalServiceFee": {
+                "type": "number",
+                "nullable": true,
+                "description": "The fee (cents) for international transactions. May be null."
+              },
+              "cardNetwork": {
+                "type": "string",
+                "description": "The card network used, one of: Visa, Interlink, Accel, Allpoint, Other."
               },
               "tags": {
                 "type": "object",
                 "additionalProperties": true,
-                "description": "See Tags. When the authorization request was auto-completed using the timeout strategy, this field may also contain decision_source and timeout_strategy; prefer the outcome attribute for new integrations."
+                "description": "See Tags."
+              },
+              "currencyConversion": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CurrencyConversionType"
+                  }
+                ],
+                "description": "When original currency for transaction is not USD."
+              },
+              "isInternational": {
+                "type": "boolean",
+                "description": "Indicates whether the transaction is international."
+              },
+              "outcome": {
+                "type": "string",
+                "description": "What your programmatic integration produced when the request reached a terminal decision. See Understanding authorization decisions."
               }
             }
           },
@@ -33841,6 +34008,9 @@
               "customer": {
                 "$ref": "#/components/schemas/Relationship"
               },
+              "customers": {
+                "$ref": "#/components/schemas/Relationship"
+              },
               "card": {
                 "$ref": "#/components/schemas/Relationship"
               }
@@ -33851,27 +34021,34 @@
           "type": "atmAuthorizationRequest",
           "id": "1",
           "attributes": {
-            "createdAt": "2021-06-24T08:10:08.081Z",
-            "amount": 2000,
-            "status": "Approved",
-            "outcome": "Approved",
+            "createdAt": "2021-06-22T13:39:17.018Z",
+            "amount": 2500,
+            "status": "Pending",
+            "partialApprovalAllowed": false,
             "direction": "Debit",
-            "atmName": "ATM Name",
-            "atmLocation": "123 Main St",
-            "surcharge": 250,
-            "tags": {}
+            "atmName": "HOME FED SAV BK",
+            "atmLocation": "Cupertino, CA, US",
+            "surcharge": 0,
+            "internationalServiceFee": 0,
+            "cardNetwork": "Allpoint",
+            "currencyConversion": {
+              "originalCurrency": "EUR",
+              "amountInOriginalCurrency": 1000,
+              "fxRate": "1.164"
+            },
+            "isInternational": true
           },
           "relationships": {
-            "account": {
-              "data": {
-                "type": "account",
-                "id": "10001"
-              }
-            },
             "customer": {
               "data": {
                 "type": "customer",
                 "id": "10000"
+              }
+            },
+            "account": {
+              "data": {
+                "type": "account",
+                "id": "10001"
               }
             },
             "card": {
@@ -33882,7 +34059,7 @@
             }
           }
         },
-        "description": "`AtmAuthorizationRequest` is a JSON:API resource representing an ATM authorization request. Top-level fields:"
+        "description": "`AtmAuthorizationRequest` is a JSON:API resource, top-level fields:"
       },
       "HealthcareAmountsType": {
         "type": "object",
@@ -33953,8 +34130,7 @@
               "amount",
               "cardLast4Digits",
               "status",
-              "recurring",
-              "tags"
+              "recurring"
             ],
             "properties": {
               "createdAt": {
@@ -38815,7 +38991,8 @@
           "type": {
             "type": "string",
             "enum": [
-              "checkStopPayment"
+              "checkStopPayment",
+              "stopPayment"
             ]
           },
           "id": {

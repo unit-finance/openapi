@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **digital_wallet** | **str** | The type of digital wallet used, one of: Google, Apple, Other. | [optional] 
 **card_verification_data** | [**CardTransactionAttributesCardVerificationData**](CardTransactionAttributesCardVerificationData.md) |  | [optional] 
 **card_network** | **str** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. | [optional] 
-**tags** | **Dict[str, object]** | See Tags. Inherited from the authorization request tags (see Tag Inheritance). | 
+**tags** | **Dict[str, object]** | See Tags. Inherited from the authorization request tags (see Tag Inheritance). | [optional] 
 **cash_withdrawal_amount** | **int** | Cash withdrawal amount | [optional] 
 **summary** | **str** | Summary of the authorization. | [optional] 
 **rich_merchant_data** | [**RichMerchantDataType**](RichMerchantDataType.md) | Full merchant information. | [optional] 

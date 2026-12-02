@@ -5,7 +5,7 @@ info:
     name: Proprietary
     url: https://www.unit.co/terms-of-service
   title: Unit API
-  version: 0.22.0
+  version: 0.22.4
 servers:
 - url: https://api.s.unit.sh
 security:
@@ -9232,22 +9232,38 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Optional. Filters the results by the specified customer id.\
+          \ When provided, the total includes accrued interest for accounts owned\
+          \ by that customer. Combined with filter[accountId], only that account is\
+          \ included if the customer owns it. For a joint account, each co-owner's\
+          \ total includes the full account-level accrued interest. Returns HTTP 404\
+          \ if the customer does not exist or is outside the token's scope. A customer\
+          \ in scope with no owned accounts returns a total of 0."
+        explode: true
+        in: query
+        name: "filter[customerId]"
+        required: false
+        schema:
+          type: string
+        style: form
       - description: Optional. Filters the accrued interest *after* the specified
-          date. e.g. 2024-01-13T16:01:19.346Z
+          instant. e.g. 2024-01-13T16:01:19.346Z
         explode: true
         in: query
         name: "filter[since]"
         required: false
         schema:
+          format: date-time
           type: string
         style: form
       - description: Optional. Filters the account accrued interest *before* the specified
-          date. e.g. 2024-05-06T16:01:00.123Z
+          instant. e.g. 2024-05-06T16:01:00.123Z
         explode: true
         in: query
         name: "filter[until]"
         required: false
         schema:
+          format: date-time
           type: string
         style: form
       - description: Optional. Filters the accrued interest *after* the specified
@@ -11470,7 +11486,7 @@ paths:
             application/vnd.api+json:
               schema:
                 $ref: "#/components/schemas/listStopPayments_200_response"
-          description: Array of check stop payments resources.
+          description: Array of checkStopPayment and achStopPayment resources.
         "400":
           content:
             application/vnd.api+json:
@@ -13238,6 +13254,27 @@ components:
       - id
       - type
       type: object
+    TotalAccruedInterest:
+      description: The Total Accrued Interest resource represents the sum of accrued
+        interest for a given period. It is the `data` object returned by Get Total
+        Accrued Interest. The resource has no `id`.
+      example:
+        type: totalAccruedInterest
+        attributes:
+          amount: 1108647
+      properties:
+        type:
+          enum:
+          - totalAccruedInterest
+          type: string
+        id:
+          type: string
+        attributes:
+          $ref: "#/components/schemas/TotalAccruedInterest_attributes"
+      required:
+      - attributes
+      - type
+      type: object
     TotalAccruedInterestType:
       description: Represents a sum of customer accrued interest for a given period
         of time.
@@ -14012,9 +14049,7 @@ components:
         attributes:
           storeId: "4385"
           retailerName: CVS
-          phone:
-            countryCode: "1"
-            number: "5163248587"
+          phone: "5163248587"
           address:
             street: 38 Pantigo Rd
             city: East Hampton
@@ -18043,30 +18078,35 @@ components:
       - type
       type: object
     AtmAuthorizationRequest:
-      description: "`AtmAuthorizationRequest` is a JSON:API resource representing\
-        \ an ATM authorization request. Top-level fields:"
+      description: "`AtmAuthorizationRequest` is a JSON:API resource, top-level fields:"
       example:
         type: atmAuthorizationRequest
         id: "1"
         attributes:
-          createdAt: 2021-06-24T08:10:08.081Z
-          amount: 2000
-          status: Approved
-          outcome: Approved
+          createdAt: 2021-06-22T13:39:17.018Z
+          amount: 2500
+          status: Pending
+          partialApprovalAllowed: false
           direction: Debit
-          atmName: ATM Name
-          atmLocation: 123 Main St
-          surcharge: 250
-          tags: {}
+          atmName: HOME FED SAV BK
+          atmLocation: "Cupertino, CA, US"
+          surcharge: 0
+          internationalServiceFee: 0
+          cardNetwork: Allpoint
+          currencyConversion:
+            originalCurrency: EUR
+            amountInOriginalCurrency: 1000
+            fxRate: "1.164"
+          isInternational: true
         relationships:
-          account:
-            data:
-              type: account
-              id: "10001"
           customer:
             data:
               type: customer
               id: "10000"
+          account:
+            data:
+              type: account
+              id: "10001"
           card:
             data:
               type: card
@@ -18081,7 +18121,7 @@ components:
         attributes:
           $ref: "#/components/schemas/AtmAuthorizationRequest_attributes"
         relationships:
-          $ref: "#/components/schemas/AtmAuthorizationRequest_relationships"
+          $ref: "#/components/schemas/ATMTransaction_relationships"
       required:
       - attributes
       - id
@@ -19778,6 +19818,7 @@ components:
         type:
           enum:
           - checkStopPayment
+          - stopPayment
           type: string
         id:
           type: string
@@ -21321,7 +21362,7 @@ components:
       properties:
         data:
           allOf:
-          - $ref: "#/components/schemas/TotalAccruedInterestType"
+          - $ref: "#/components/schemas/TotalAccruedInterest"
           description: The requested resource after the operation was completed.
       required:
       - data
@@ -21611,11 +21652,21 @@ components:
       required:
       - data
       type: object
+    listStopPayments_200_response_data_inner:
+      discriminator:
+        mapping:
+          checkStopPayment: "#/components/schemas/CheckStopPayment"
+          stopPayment: "#/components/schemas/CheckStopPayment"
+          achStopPayment: "#/components/schemas/ACHStopPayment"
+        propertyName: type
+      oneOf:
+      - $ref: "#/components/schemas/CheckStopPayment"
+      - $ref: "#/components/schemas/ACHStopPayment"
     listStopPayments_200_response:
       properties:
         data:
           items:
-            $ref: "#/components/schemas/CheckStopPayment"
+            $ref: "#/components/schemas/listStopPayments_200_response_data_inner"
           type: array
       required:
       - data
@@ -21629,6 +21680,7 @@ components:
         mapping:
           achStopPayment: "#/components/schemas/ACHStopPayment"
           checkStopPayment: "#/components/schemas/CheckStopPayment"
+          stopPayment: "#/components/schemas/CheckStopPayment"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/ACHStopPayment"
@@ -23059,6 +23111,14 @@ components:
         customers:
           $ref: "#/components/schemas/Relationship"
       type: object
+    TotalAccruedInterest_attributes:
+      properties:
+        amount:
+          description: The total amount of customer accrued interest (in cents).
+          type: integer
+      required:
+      - amount
+      type: object
     CreateDepositAccountData_attributes:
       properties:
         depositProduct:
@@ -23755,9 +23815,8 @@ components:
           description: Name of the retail store that supports Cash Deposits.
           type: string
         phone:
-          allOf:
-          - $ref: "#/components/schemas/PhoneType"
           description: Phone of the retail store.
+          type: string
         address:
           allOf:
           - $ref: "#/components/schemas/AddressType"
@@ -23772,8 +23831,6 @@ components:
       required:
       - address
       - coordinates
-      - distance
-      - phone
       - retailerName
       - storeId
       type: object
@@ -27285,13 +27342,13 @@ components:
         counterparty:
           allOf:
           - $ref: "#/components/schemas/CheckPaymentCounterpartyType"
-          description: The receiving party of the check.
+          description: The receiving party of the check. Omitted on some inbound check
+            payments.
         memo:
           description: Text included on the memo line of the check.
           type: string
       required:
       - amount
-      - counterparty
       - createdAt
       - description
       - status
@@ -27895,6 +27952,45 @@ components:
       required:
       - signedNonce
       type: object
+    PurchaseAuthorizationRequest_attributes_cardVerificationData:
+      description: Verification data captured at the time of authorization.
+      properties:
+        verificationMethod:
+          description: "The verification method used, one of: Address, CVV2, AddressAndCVV2."
+          type: string
+        cardholderVerificationMethod:
+          description: Single-character Visa cardholder verification method code.
+          type: string
+        avsResult:
+          description: "Address Verification Service (AVS) result. Single character:\
+            \ A (street matches, zip does not), N (no match), R (retry), U (unable\
+            \ to verify), Y (full match), Z (zip matches, street does not)."
+          type: string
+        cvv2Result:
+          description: "Card Verification Value 2 (CVV2) result. Single character:\
+            \ M (match), N (no match), P (not performed), S (system error), U (unable\
+            \ to verify)."
+          type: string
+      type: object
+    PurchaseAuthorizationRequest_attributes_3ds:
+      description: 3-D Secure (3DS) data for the transaction.
+      properties:
+        "3dsIndicator":
+          description: Single-character Visa 3DS transaction-level indicator from
+            the risk data field.
+          type: string
+        cavvType:
+          description: Cardholder Authentication Verification Value (CAVV) type code.
+          type: string
+      type: object
+    PurchaseAuthorizationRequest_attributes_device:
+      description: Device information associated with the transaction.
+      properties:
+        consumerDeviceIpAddress:
+          description: The IP address of the consumer's device at the time of the
+            transaction.
+          type: string
+      type: object
     PurchaseAuthorizationRequest_attributes:
       properties:
         createdAt:
@@ -27948,7 +28044,7 @@ components:
           description: "The type of digital wallet used, one of: Google, Apple, Other."
           type: string
         cardVerificationData:
-          $ref: "#/components/schemas/CardTransaction_attributes_cardVerificationData"
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_cardVerificationData"
         cardNetwork:
           description: "The card network used, one of: Visa, Interlink, Accel, Allpoint,\
             \ Other."
@@ -27959,8 +28055,7 @@ components:
           description: IIAS related data for FSA/HRA enabled cards.
         tags:
           additionalProperties: true
-          description: "Optional, See Tags. If specified when approving the authorization\
-            \ request."
+          description: See Tags. If specified when approving the authorization request.
           type: object
         cashWithdrawalAmount:
           description: Cash withdrawal amount
@@ -27972,13 +28067,16 @@ components:
         isInternational:
           description: Indicates whether the transaction is international.
           type: boolean
+        "3ds":
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_3ds"
+        device:
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_device"
       required:
       - amount
       - createdAt
       - partialApprovalAllowed
       - recurring
       - status
-      - tags
       type: object
     PurchaseAuthorizationRequest_relationships:
       properties:
@@ -28033,15 +28131,14 @@ components:
           description: "The type of digital wallet used, one of: Google, Apple, Other."
           type: string
         cardVerificationData:
-          $ref: "#/components/schemas/CardTransaction_attributes_cardVerificationData"
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_cardVerificationData"
         cardNetwork:
           description: "The card network used, one of: Visa, Interlink, Accel, Allpoint,\
             \ Other."
           type: string
         tags:
           additionalProperties: true
-          description: "Optional, See Tags. If specified when approving the authorization\
-            \ request."
+          description: See Tags. If specified when approving the authorization request.
           type: object
         currencyConversion:
           allOf:
@@ -28050,26 +28147,6 @@ components:
         isInternational:
           description: Indicates whether the transaction is international.
           type: boolean
-      required:
-      - amount
-      - createdAt
-      - partialApprovalAllowed
-      - recurring
-      - status
-      - tags
-      type: object
-    AtmAuthorizationRequest_attributes:
-      properties:
-        createdAt:
-          description: The date the resource was created.
-          format: date-time
-          type: string
-        amount:
-          description: The amount (cents) of the authorization request.
-          type: integer
-        status:
-          description: The status of the authorization request.
-          type: string
         outcome:
           description: What your programmatic integration produced when the request
             reached a terminal decision. See Understanding authorization decisions.
@@ -28077,39 +28154,88 @@ components:
         direction:
           description: The direction of the transaction (Credit or Debit).
           type: string
+        "3ds":
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_3ds"
+        device:
+          $ref: "#/components/schemas/PurchaseAuthorizationRequest_attributes_device"
+      required:
+      - amount
+      - createdAt
+      - direction
+      - partialApprovalAllowed
+      - recurring
+      - status
+      type: object
+    AtmAuthorizationRequest_attributes:
+      properties:
+        createdAt:
+          description: The date the authorization request was created.
+          format: date-time
+          type: string
+        amount:
+          description: The amount (cents) of the authorization request.
+          type: integer
+        status:
+          description: "The status of the authorization request. Either Pending, Approved\
+            \ or Declined."
+          type: string
+        partialApprovalAllowed:
+          description: Indicates whether the authorization request supports partial
+            amount approval.
+          type: boolean
+        approvedAmount:
+          description: The amount (cents) that was approved. Available only when status
+            is Approved.
+          type: integer
+        declineReason:
+          description: "The reason the authorization request was declined. One of\
+            \ AccountClosed, CardExceedsAmountLimit, DoNotHonor, InsufficientFunds,\
+            \ InvalidMerchant, ReferToCardIssuer, RestrictedCard, Timeout, TransactionNotPermittedToCardholder.\
+            \ Available only when status is Declined"
+          type: string
+        direction:
+          description: The direction in which the funds flow (either Debit or Credit).
+          type: string
         atmName:
           description: The name of the ATM.
           type: string
         atmLocation:
-          description: The location of the ATM.
+          description: "The location (city, state, etc.) of the ATM."
           type: string
         surcharge:
-          description: The surcharge amount in cents.
-          type: integer
+          description: The surcharge fee (cents) for the transaction.
+          type: number
+        internationalServiceFee:
+          description: The fee (cents) for international transactions. May be null.
+          nullable: true
+          type: number
+        cardNetwork:
+          description: "The card network used, one of: Visa, Interlink, Accel, Allpoint,\
+            \ Other."
+          type: string
         tags:
           additionalProperties: true
-          description: "See Tags. When the authorization request was auto-completed\
-            \ using the timeout strategy, this field may also contain decision_source\
-            \ and timeout_strategy; prefer the outcome attribute for new integrations."
+          description: See Tags.
           type: object
+        currencyConversion:
+          allOf:
+          - $ref: "#/components/schemas/CurrencyConversionType"
+          description: When original currency for transaction is not USD.
+        isInternational:
+          description: Indicates whether the transaction is international.
+          type: boolean
+        outcome:
+          description: What your programmatic integration produced when the request
+            reached a terminal decision. See Understanding authorization decisions.
+          type: string
       required:
       - amount
-      - atmLocation
       - atmName
       - createdAt
       - direction
+      - partialApprovalAllowed
       - status
       - surcharge
-      - tags
-      type: object
-    AtmAuthorizationRequest_relationships:
-      properties:
-        account:
-          $ref: "#/components/schemas/Relationship"
-        customer:
-          $ref: "#/components/schemas/Relationship"
-        card:
-          $ref: "#/components/schemas/Relationship"
       type: object
     Authorization_attributes:
       properties:
@@ -28187,7 +28313,6 @@ components:
       - createdAt
       - recurring
       - status
-      - tags
       type: object
     Authorization_relationships:
       properties:

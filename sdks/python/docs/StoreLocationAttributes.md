@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **store_id** | **str** | Identifier of the retail store that supports Cash Deposits. This field will be used as storeId when Creating a Cash Deposit Barcode. | 
 **retailer_name** | **str** | Name of the retail store that supports Cash Deposits. | 
-**phone** | [**PhoneType**](PhoneType.md) | Phone of the retail store. | 
+**phone** | **str** | Phone of the retail store. | [optional] 
 **address** | [**AddressType**](AddressType.md) | Address of the retail store. | 
 **coordinates** | [**CoordinatesType**](CoordinatesType.md) | Coordinates (latitude, longitude) of the retail store. | 
-**distance** | **float** | Distance to the retail store (in miles). | 
+**distance** | **float** | Distance to the retail store (in miles). | [optional] 
 
 ## Example
 

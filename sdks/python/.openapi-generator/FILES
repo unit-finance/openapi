@@ -56,7 +56,6 @@ docs/ArchiveCustomerDataAttributes.md
 docs/ArchiveCustomerRequest.md
 docs/AtmAuthorizationRequest.md
 docs/AtmAuthorizationRequestAttributes.md
-docs/AtmAuthorizationRequestRelationships.md
 docs/Authorization.md
 docs/AuthorizationAttributes.md
 docs/AuthorizationCardFraudCase.md
@@ -579,6 +578,7 @@ docs/ListRepayments200ResponseDataInner.md
 docs/ListRewards200Response.md
 docs/ListStatements200Response.md
 docs/ListStopPayments200Response.md
+docs/ListStopPayments200ResponseDataInner.md
 docs/ListStoreLocations200Response.md
 docs/ListTaxForms200Response.md
 docs/ListTransactions200Response.md
@@ -626,6 +626,9 @@ docs/PositivePayApi.md
 docs/ProductType.md
 docs/PurchaseAuthorizationRequest.md
 docs/PurchaseAuthorizationRequestAttributes.md
+docs/PurchaseAuthorizationRequestAttributes3ds.md
+docs/PurchaseAuthorizationRequestAttributesCardVerificationData.md
+docs/PurchaseAuthorizationRequestAttributesDevice.md
 docs/PurchaseAuthorizationRequestRelationships.md
 docs/PurchaseTransaction.md
 docs/PurchaseTransactionAttributes.md
@@ -748,6 +751,8 @@ docs/TaxFormAttributes.md
 docs/TaxFormRelationships.md
 docs/TaxFormsApi.md
 docs/ToManyRelationship.md
+docs/TotalAccruedInterest.md
+docs/TotalAccruedInterestAttributes.md
 docs/TotalAccruedInterestType.md
 docs/Transaction.md
 docs/TransactionCardFraudCase.md
@@ -948,7 +953,6 @@ unit_finance_sdk/models/archive_customer_data_attributes.py
 unit_finance_sdk/models/archive_customer_request.py
 unit_finance_sdk/models/atm_authorization_request.py
 unit_finance_sdk/models/atm_authorization_request_attributes.py
-unit_finance_sdk/models/atm_authorization_request_relationships.py
 unit_finance_sdk/models/atm_location.py
 unit_finance_sdk/models/atm_location_attributes.py
 unit_finance_sdk/models/atm_transaction.py
@@ -1456,6 +1460,7 @@ unit_finance_sdk/models/list_repayments200_response_data_inner.py
 unit_finance_sdk/models/list_rewards200_response.py
 unit_finance_sdk/models/list_statements200_response.py
 unit_finance_sdk/models/list_stop_payments200_response.py
+unit_finance_sdk/models/list_stop_payments200_response_data_inner.py
 unit_finance_sdk/models/list_store_locations200_response.py
 unit_finance_sdk/models/list_tax_forms200_response.py
 unit_finance_sdk/models/list_transactions200_response.py
@@ -1501,6 +1506,9 @@ unit_finance_sdk/models/pin_status_attributes.py
 unit_finance_sdk/models/product_type.py
 unit_finance_sdk/models/purchase_authorization_request.py
 unit_finance_sdk/models/purchase_authorization_request_attributes.py
+unit_finance_sdk/models/purchase_authorization_request_attributes3ds.py
+unit_finance_sdk/models/purchase_authorization_request_attributes_card_verification_data.py
+unit_finance_sdk/models/purchase_authorization_request_attributes_device.py
 unit_finance_sdk/models/purchase_authorization_request_relationships.py
 unit_finance_sdk/models/purchase_transaction.py
 unit_finance_sdk/models/purchase_transaction_attributes.py
@@ -1616,6 +1624,8 @@ unit_finance_sdk/models/tax_form.py
 unit_finance_sdk/models/tax_form_attributes.py
 unit_finance_sdk/models/tax_form_relationships.py
 unit_finance_sdk/models/to_many_relationship.py
+unit_finance_sdk/models/total_accrued_interest.py
+unit_finance_sdk/models/total_accrued_interest_attributes.py
 unit_finance_sdk/models/total_accrued_interest_type.py
 unit_finance_sdk/models/transaction.py
 unit_finance_sdk/models/transaction_card_fraud_case.py

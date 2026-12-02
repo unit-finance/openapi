@@ -18,13 +18,15 @@ Name | Type | Description | Notes
 **card_present** | **bool** | Indicates whether the card was present when the transaction was created. | [optional] 
 **payment_method** | **str** | The payment method used, one of: Manual, Swipe, Contactless, ChipAndPin, Stored, Other. | [optional] 
 **digital_wallet** | **str** | The type of digital wallet used, one of: Google, Apple, Other. | [optional] 
-**card_verification_data** | [**CardTransactionAttributesCardVerificationData**](CardTransactionAttributesCardVerificationData.md) |  | [optional] 
+**card_verification_data** | [**PurchaseAuthorizationRequestAttributesCardVerificationData**](PurchaseAuthorizationRequestAttributesCardVerificationData.md) |  | [optional] 
 **card_network** | **str** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. | [optional] 
 **healthcare_amounts** | [**HealthcareAmountsType**](HealthcareAmountsType.md) | IIAS related data for FSA/HRA enabled cards. | [optional] 
-**tags** | **Dict[str, object]** | Optional, See Tags. If specified when approving the authorization request. | 
+**tags** | **Dict[str, object]** | See Tags. If specified when approving the authorization request. | [optional] 
 **cash_withdrawal_amount** | **int** | Cash withdrawal amount | [optional] 
 **currency_conversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. | [optional] 
 **is_international** | **bool** | Indicates whether the transaction is international. | [optional] 
+**var_3ds** | [**PurchaseAuthorizationRequestAttributes3ds**](PurchaseAuthorizationRequestAttributes3ds.md) |  | [optional] 
+**device** | [**PurchaseAuthorizationRequestAttributesDevice**](PurchaseAuthorizationRequestAttributesDevice.md) |  | [optional] 
 
 ## Example
 
