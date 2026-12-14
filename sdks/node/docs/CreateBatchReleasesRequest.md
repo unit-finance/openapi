@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**CreateBatchReleasesData**](CreateBatchReleasesData.md) |  | [default to undefined]
+**data** | [**Array&lt;CreateBatchReleasesData&gt;**](CreateBatchReleasesData.md) |  | [default to undefined]
 
 ## Example
 

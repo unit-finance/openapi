@@ -13,7 +13,7 @@
 | **merchant** | **String** | The name of the merchant of the activity. |  |
 | **amount** | **Integer** | The amount (in cents) of the activity. |  |
 | **decision** | **String** | The decision made for the activity. Can be one of Pending, Fraud, NoFraud. |  |
-| **updated_at** | **Time** | The date the activity was last updated. |  |
+| **updated_at** | **Time** | The date the activity was last updated. | [optional] |
 
 ## Example
 

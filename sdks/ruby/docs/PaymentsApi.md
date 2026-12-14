@@ -194,7 +194,7 @@ UnitFinanceSdk.configure do |config|
 end
 
 api_instance = UnitFinanceSdk::PaymentsApi.new
-create_batch_releases_request = UnitFinanceSdk::CreateBatchReleasesRequest.new({data: UnitFinanceSdk::CreateBatchReleasesData.new({type: 'batchRelease', attributes: UnitFinanceSdk::CreateBatchReleasesDataAttributes.new({amount: 37, description: 'description_example', sender_name: 'sender_name_example', sender_address: UnitFinanceSdk::AddressType.new({street: 'street_example', city: 'city_example', state: 'state_example', postal_code: 'postal_code_example', country: 'country_example'}), sender_account_number: 'sender_account_number_example'})})}) # CreateBatchReleasesRequest | 
+create_batch_releases_request = UnitFinanceSdk::CreateBatchReleasesRequest.new({data: [UnitFinanceSdk::CreateBatchReleasesData.new({type: 'batchRelease', attributes: UnitFinanceSdk::CreateBatchReleasesDataAttributes.new({amount: 3000, description: 'Gift', sender_name: 'Sherlock Holmes', sender_address: UnitFinanceSdk::AddressType.new({street: 'street_example', city: 'city_example', state: 'state_example', postal_code: 'postal_code_example', country: 'country_example'}), sender_account_number: '4581133972'}), relationships: UnitFinanceSdk::CreateBatchReleasesDataRelationships.new({batch_account: UnitFinanceSdk::Relationship.new, receiver: UnitFinanceSdk::Relationship.new})})]}) # CreateBatchReleasesRequest | 
 
 begin
   # Create batch releases

@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**List&lt;AuthorizedUserType&gt;**](AuthorizedUserType.md) |  |  |
+|**data** | [**List&lt;AuthorizedUser&gt;**](AuthorizedUser.md) |  |  |
 
 
 

@@ -17,7 +17,7 @@ Represents a card activity that is part of a TransactionCardFraudCase or Authori
 |**merchant** | **String** | The name of the merchant of the activity. |  |
 |**amount** | **Integer** | The amount (in cents) of the activity. |  |
 |**decision** | **String** | The decision made for the activity. Can be one of Pending, Fraud, NoFraud. |  |
-|**updatedAt** | **OffsetDateTime** | The date the activity was last updated. |  |
+|**updatedAt** | **OffsetDateTime** | The date the activity was last updated. |  [optional] |
 
 
 

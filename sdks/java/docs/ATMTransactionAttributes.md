@@ -19,7 +19,7 @@
 |**interchange** | **String** | The interchange share for this transaction. Calculated at the end of each day, see the transaction.updated event. |  [optional] |
 |**grossInterchange** | **String** | The gross interchange share for this transaction. |  [optional] |
 |**cardNetwork** | **String** | The card network used, one of: Visa, Interlink, Accel, Allpoint, Other. |  [optional] |
-|**tags** | **Map&lt;String, Object&gt;** | See Tags. |  |
+|**tags** | **Map&lt;String, Object&gt;** | See Tags. |  [optional] |
 |**currencyConversion** | [**CurrencyConversionType**](CurrencyConversionType.md) | When original currency for transaction is not USD. |  [optional] |
 |**cardDecisionSource** | **String** | Who made the final card authorization decision. See Understanding authorization decisions. One of Org, Unit, Network, TimeoutApprove, TimeoutDecline, DefaultApprove, InternalError, IssuerStandIn. |  [optional] |
 

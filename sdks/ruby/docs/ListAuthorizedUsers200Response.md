@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **data** | [**Array&lt;AuthorizedUserType&gt;**](AuthorizedUserType.md) |  |  |
+| **data** | [**Array&lt;AuthorizedUser&gt;**](AuthorizedUser.md) |  |  |
 
 ## Example
 

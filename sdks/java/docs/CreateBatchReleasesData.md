@@ -9,6 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**type** | [**TypeEnum**](#TypeEnum) |  |  |
 |**attributes** | [**CreateBatchReleasesDataAttributes**](CreateBatchReleasesDataAttributes.md) |  |  |
+|**relationships** | [**CreateBatchReleasesDataRelationships**](CreateBatchReleasesDataRelationships.md) |  |  |
 
 
 
