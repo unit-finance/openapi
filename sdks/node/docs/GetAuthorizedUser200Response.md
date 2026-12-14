@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**AuthorizedUserType**](AuthorizedUserType.md) |  | [default to undefined]
+**data** | [**AuthorizedUser**](AuthorizedUser.md) |  | [default to undefined]
 
 ## Example
 

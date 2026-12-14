@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Unit API",
-    "version": "0.22.4",
+    "version": "0.22.8",
     "description": "JSON:API-compliant banking API.",
     "license": {
       "name": "Proprietary",
@@ -4333,7 +4333,10 @@
                 ],
                 "properties": {
                   "data": {
-                    "$ref": "#/components/schemas/CreateBatchReleasesData"
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/CreateBatchReleasesData"
+                    }
                   }
                 }
               }
@@ -9870,7 +9873,7 @@
                     "data": {
                       "type": "array",
                       "items": {
-                        "$ref": "#/components/schemas/AuthorizedUserType"
+                        "$ref": "#/components/schemas/AuthorizedUser"
                       }
                     }
                   }
@@ -10130,7 +10133,7 @@
                   ],
                   "properties": {
                     "data": {
-                      "$ref": "#/components/schemas/AuthorizedUserType"
+                      "$ref": "#/components/schemas/AuthorizedUser"
                     }
                   }
                 }
@@ -23252,7 +23255,8 @@
         "type": "object",
         "required": [
           "type",
-          "attributes"
+          "attributes",
+          "relationships"
         ],
         "properties": {
           "type": {
@@ -23273,15 +23277,18 @@
             "properties": {
               "amount": {
                 "type": "integer",
-                "description": "The amount (in cents) to move from the batch account to the receiver account."
+                "description": "The amount (in cents) to move from the batch account to the receiver account.",
+                "example": 3000
               },
               "description": {
                 "type": "string",
-                "description": "Description of the payment (maximum of 50 characters)."
+                "description": "Description of the payment (maximum of 50 characters).",
+                "example": "Gift"
               },
               "senderName": {
                 "type": "string",
-                "description": "Sender name for the payment (maximum of 255 characters)."
+                "description": "Sender name for the payment (maximum of 255 characters).",
+                "example": "Sherlock Holmes"
               },
               "senderAddress": {
                 "allOf": [
@@ -23289,11 +23296,18 @@
                     "$ref": "#/components/schemas/AddressType"
                   }
                 ],
-                "description": "Sender address for the payment."
+                "description": "Sender address for the payment.",
+                "example": {
+                  "street": "221B Baker Street",
+                  "city": "London",
+                  "postalCode": "NW1 6XE",
+                  "country": "GB"
+                }
               },
               "senderAccountNumber": {
                 "type": "string",
-                "description": "A unique identifier for the sender of the payment (maximum of 17 characters). As an example, when the payment comes from a card processor, this identifier may be set to the BIN followed by the last four digits of the card used."
+                "description": "A unique identifier for the sender of the payment (maximum of 17 characters). As an example, when the payment comes from a card processor, this identifier may be set to the BIN followed by the last four digits of the card used.",
+                "example": "4581133972"
               },
               "tags": {
                 "type": "object",
@@ -23303,6 +23317,21 @@
               "idempotencyKey": {
                 "type": "string",
                 "description": "Optional, but strongly recommended. See Idempotency."
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "required": [
+              "batchAccount",
+              "receiver"
+            ],
+            "properties": {
+              "batchAccount": {
+                "$ref": "#/components/schemas/Relationship"
+              },
+              "receiver": {
+                "$ref": "#/components/schemas/Relationship"
               }
             }
           }
@@ -25632,8 +25661,7 @@
               "summary",
               "cardLast4Digits",
               "atmName",
-              "surcharge",
-              "tags"
+              "surcharge"
             ],
             "properties": {
               "createdAt": {
@@ -30085,6 +30113,138 @@
           }
         }
       },
+      "AuthorizedUser": {
+        "type": "object",
+        "description": "`AuthorizedUser` is a JSON:API resource returned by list and get.",
+        "required": [
+          "type",
+          "id",
+          "attributes"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "authorizedUser"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "required": [
+              "fullName",
+              "email",
+              "phone",
+              "status",
+              "evaluationStatus",
+              "canConnectWithAuthVendor"
+            ],
+            "properties": {
+              "fullName": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/FullNameType"
+                  }
+                ],
+                "description": "Full name of the authorized user."
+              },
+              "email": {
+                "type": "string",
+                "description": "The authorized user's email address."
+              },
+              "phone": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/PhoneType"
+                  }
+                ],
+                "description": "The authorized user's phone number. This number will be used for One Time Password (OTP) authentication."
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true,
+                "description": "The date the authorized user was created."
+              },
+              "jwtSubject": {
+                "type": "string",
+                "description": "See this section for more information."
+              },
+              "status": {
+                "type": "string",
+                "description": "Status of the authorized user."
+              },
+              "evaluationStatus": {
+                "type": "string",
+                "description": "Evaluation status of the authorized user."
+              },
+              "evaluationId": {
+                "type": "string",
+                "nullable": true,
+                "description": "Identifier of the evaluation."
+              },
+              "alertId": {
+                "type": "string",
+                "nullable": true,
+                "description": "Identifier of the alert."
+              },
+              "canConnectWithAuthVendor": {
+                "type": "boolean",
+                "description": "Default is true. When set to false, the authorized user cannot authenticate through exchange networks such as Plaid. See Plaid Exchange for more information."
+              }
+            }
+          },
+          "relationships": {
+            "type": "object",
+            "properties": {
+              "customer": {
+                "$ref": "#/components/schemas/Relationship"
+              },
+              "org": {
+                "$ref": "#/components/schemas/Relationship"
+              }
+            }
+          }
+        },
+        "example": {
+          "type": "authorizedUser",
+          "id": "88",
+          "attributes": {
+            "fullName": {
+              "first": "Jone",
+              "last": "Doe"
+            },
+            "email": "jone.doe@unit-finance.com",
+            "phone": {
+              "countryCode": "1",
+              "number": "2025550108"
+            },
+            "createdAt": "2020-05-13T09:07:47.645Z",
+            "jwtSubject": "3438c4c8-5061-70ba-5b5d-71418d796f60",
+            "status": "Disabled",
+            "evaluationStatus": "Evaluated",
+            "evaluationId": "10028",
+            "alertId": "159753159456",
+            "canConnectWithAuthVendor": false
+          },
+          "relationships": {
+            "customer": {
+              "data": {
+                "type": "customer",
+                "id": "10001"
+              }
+            },
+            "org": {
+              "data": {
+                "type": "org",
+                "id": "1"
+              }
+            }
+          }
+        }
+      },
       "AuthorizedUserType": {
         "type": "object",
         "properties": {
@@ -32877,8 +33037,7 @@
           "location",
           "merchant",
           "amount",
-          "decision",
-          "updatedAt"
+          "decision"
         ],
         "properties": {
           "id": {

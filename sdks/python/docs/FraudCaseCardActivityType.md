@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **merchant** | **str** | The name of the merchant of the activity. | 
 **amount** | **int** | The amount (in cents) of the activity. | 
 **decision** | **str** | The decision made for the activity. Can be one of Pending, Fraud, NoFraud. | 
-**updated_at** | **datetime** | The date the activity was last updated. | 
+**updated_at** | **datetime** | The date the activity was last updated. | [optional] 
 
 ## Example
 

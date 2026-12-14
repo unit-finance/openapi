@@ -62,6 +62,9 @@ docs/AuthorizationCardFraudCase.md
 docs/AuthorizationCardFraudCaseAttributes.md
 docs/AuthorizationCardFraudCaseRelationships.md
 docs/AuthorizationRelationships.md
+docs/AuthorizedUser.md
+docs/AuthorizedUserAttributes.md
+docs/AuthorizedUserRelationships.md
 docs/AuthorizedUserType.md
 docs/AuthorizedUsersApi.md
 docs/BatchRelease.md
@@ -220,6 +223,7 @@ docs/CreateApprovedCreditLimitDecisionRequest.md
 docs/CreateBatchReleases201Response.md
 docs/CreateBatchReleasesData.md
 docs/CreateBatchReleasesDataAttributes.md
+docs/CreateBatchReleasesDataRelationships.md
 docs/CreateBatchReleasesRequest.md
 docs/CreateBookRepaymentData.md
 docs/CreateBookRepaymentDataAttributes.md
@@ -964,6 +968,9 @@ unit_finance_sdk/models/authorization_card_fraud_case.py
 unit_finance_sdk/models/authorization_card_fraud_case_attributes.py
 unit_finance_sdk/models/authorization_card_fraud_case_relationships.py
 unit_finance_sdk/models/authorization_relationships.py
+unit_finance_sdk/models/authorized_user.py
+unit_finance_sdk/models/authorized_user_attributes.py
+unit_finance_sdk/models/authorized_user_relationships.py
 unit_finance_sdk/models/authorized_user_type.py
 unit_finance_sdk/models/batch_release.py
 unit_finance_sdk/models/batch_release_attributes.py
@@ -1111,6 +1118,7 @@ unit_finance_sdk/models/create_approved_credit_limit_decision_request.py
 unit_finance_sdk/models/create_batch_releases201_response.py
 unit_finance_sdk/models/create_batch_releases_data.py
 unit_finance_sdk/models/create_batch_releases_data_attributes.py
+unit_finance_sdk/models/create_batch_releases_data_relationships.py
 unit_finance_sdk/models/create_batch_releases_request.py
 unit_finance_sdk/models/create_book_repayment_data.py
 unit_finance_sdk/models/create_book_repayment_data_attributes.py

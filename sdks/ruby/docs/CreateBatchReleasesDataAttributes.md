@@ -18,11 +18,11 @@
 require 'unit_openapi_ruby_sdk'
 
 instance = UnitFinanceSdk::CreateBatchReleasesDataAttributes.new(
-  amount: null,
-  description: null,
-  sender_name: null,
+  amount: 3000,
+  description: Gift,
+  sender_name: Sherlock Holmes,
   sender_address: null,
-  sender_account_number: null,
+  sender_account_number: 4581133972,
   tags: null,
   idempotency_key: null
 )

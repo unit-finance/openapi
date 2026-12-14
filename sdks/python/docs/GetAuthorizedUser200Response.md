@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**AuthorizedUserType**](AuthorizedUserType.md) |  | 
+**data** | [**AuthorizedUser**](AuthorizedUser.md) |  | 
 
 ## Example
 

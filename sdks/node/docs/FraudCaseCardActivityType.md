@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **merchant** | **string** | The name of the merchant of the activity. | [default to undefined]
 **amount** | **number** | The amount (in cents) of the activity. | [default to undefined]
 **decision** | **string** | The decision made for the activity. Can be one of Pending, Fraud, NoFraud. | [default to undefined]
-**updatedAt** | **string** | The date the activity was last updated. | [default to undefined]
+**updatedAt** | **string** | The date the activity was last updated. | [optional] [default to undefined]
 
 ## Example
 

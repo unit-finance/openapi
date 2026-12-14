@@ -7,7 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-|**data** | [**CreateBatchReleasesData**](CreateBatchReleasesData.md) |  |  |
+|**data** | [**List&lt;CreateBatchReleasesData&gt;**](CreateBatchReleasesData.md) |  |  |
 
 
 

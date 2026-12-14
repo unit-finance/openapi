@@ -63,6 +63,9 @@ docs/AuthorizationCardFraudCase.md
 docs/AuthorizationCardFraudCaseAttributes.md
 docs/AuthorizationCardFraudCaseRelationships.md
 docs/AuthorizationRelationships.md
+docs/AuthorizedUser.md
+docs/AuthorizedUserAttributes.md
+docs/AuthorizedUserRelationships.md
 docs/AuthorizedUserType.md
 docs/AuthorizedUsersApi.md
 docs/BatchRelease.md
@@ -221,6 +224,7 @@ docs/CreateApprovedCreditLimitDecisionRequest.md
 docs/CreateBatchReleases201Response.md
 docs/CreateBatchReleasesData.md
 docs/CreateBatchReleasesDataAttributes.md
+docs/CreateBatchReleasesDataRelationships.md
 docs/CreateBatchReleasesRequest.md
 docs/CreateBookRepaymentData.md
 docs/CreateBookRepaymentDataAttributes.md
@@ -976,6 +980,9 @@ src/main/java/com/unit/finance/sdk/model/AuthorizationCardFraudCase.java
 src/main/java/com/unit/finance/sdk/model/AuthorizationCardFraudCaseAttributes.java
 src/main/java/com/unit/finance/sdk/model/AuthorizationCardFraudCaseRelationships.java
 src/main/java/com/unit/finance/sdk/model/AuthorizationRelationships.java
+src/main/java/com/unit/finance/sdk/model/AuthorizedUser.java
+src/main/java/com/unit/finance/sdk/model/AuthorizedUserAttributes.java
+src/main/java/com/unit/finance/sdk/model/AuthorizedUserRelationships.java
 src/main/java/com/unit/finance/sdk/model/AuthorizedUserType.java
 src/main/java/com/unit/finance/sdk/model/BatchRelease.java
 src/main/java/com/unit/finance/sdk/model/BatchReleaseAttributes.java
@@ -1123,6 +1130,7 @@ src/main/java/com/unit/finance/sdk/model/CreateApprovedCreditLimitDecisionReques
 src/main/java/com/unit/finance/sdk/model/CreateBatchReleases201Response.java
 src/main/java/com/unit/finance/sdk/model/CreateBatchReleasesData.java
 src/main/java/com/unit/finance/sdk/model/CreateBatchReleasesDataAttributes.java
+src/main/java/com/unit/finance/sdk/model/CreateBatchReleasesDataRelationships.java
 src/main/java/com/unit/finance/sdk/model/CreateBatchReleasesRequest.java
 src/main/java/com/unit/finance/sdk/model/CreateBookRepaymentData.java
 src/main/java/com/unit/finance/sdk/model/CreateBookRepaymentDataAttributes.java

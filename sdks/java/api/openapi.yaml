@@ -5,7 +5,7 @@ info:
     name: Proprietary
     url: https://www.unit.co/terms-of-service
   title: Unit API
-  version: 0.22.4
+  version: 0.22.8
 servers:
 - url: https://api.s.unit.sh
 security:
@@ -14490,8 +14490,11 @@ components:
           type: string
         attributes:
           $ref: "#/components/schemas/CreateBatchReleasesData_attributes"
+        relationships:
+          $ref: "#/components/schemas/CreateBatchReleasesData_relationships"
       required:
       - attributes
+      - relationships
       - type
       type: object
     GenerateBarcodeData:
@@ -16837,6 +16840,51 @@ components:
       required:
       - data
       type: object
+    AuthorizedUser:
+      description: '`AuthorizedUser` is a JSON:API resource returned by list and get.'
+      example:
+        type: authorizedUser
+        id: "88"
+        attributes:
+          fullName:
+            first: Jone
+            last: Doe
+          email: jone.doe@unit-finance.com
+          phone:
+            countryCode: "1"
+            number: "2025550108"
+          createdAt: 2020-05-13T09:07:47.645Z
+          jwtSubject: 3438c4c8-5061-70ba-5b5d-71418d796f60
+          status: Disabled
+          evaluationStatus: Evaluated
+          evaluationId: "10028"
+          alertId: "159753159456"
+          canConnectWithAuthVendor: false
+        relationships:
+          customer:
+            data:
+              type: customer
+              id: "10001"
+          org:
+            data:
+              type: org
+              id: "1"
+      properties:
+        type:
+          enum:
+          - authorizedUser
+          type: string
+        id:
+          type: string
+        attributes:
+          $ref: "#/components/schemas/AuthorizedUser_attributes"
+        relationships:
+          $ref: "#/components/schemas/AuthorizedUser_relationships"
+      required:
+      - attributes
+      - id
+      - type
+      type: object
     AuthorizedUserType:
       example:
         fullName:
@@ -17828,7 +17876,6 @@ components:
       - id
       - location
       - merchant
-      - updatedAt
       type: object
     CreatePolicyData:
       properties:
@@ -20509,7 +20556,9 @@ components:
     createBatchReleases_request:
       properties:
         data:
-          $ref: "#/components/schemas/CreateBatchReleasesData"
+          items:
+            $ref: "#/components/schemas/CreateBatchReleasesData"
+          type: array
       required:
       - data
       type: object
@@ -21037,7 +21086,7 @@ components:
       properties:
         data:
           items:
-            $ref: "#/components/schemas/AuthorizedUserType"
+            $ref: "#/components/schemas/AuthorizedUser"
           type: array
       required:
       - data
@@ -21059,7 +21108,7 @@ components:
     getAuthorizedUser_200_response:
       properties:
         data:
-          $ref: "#/components/schemas/AuthorizedUserType"
+          $ref: "#/components/schemas/AuthorizedUser"
       required:
       - data
       type: object
@@ -24305,22 +24354,31 @@ components:
         amount:
           description: The amount (in cents) to move from the batch account to the
             receiver account.
+          example: 3000
           type: integer
         description:
           description: Description of the payment (maximum of 50 characters).
+          example: Gift
           type: string
         senderName:
           description: Sender name for the payment (maximum of 255 characters).
+          example: Sherlock Holmes
           type: string
         senderAddress:
           allOf:
           - $ref: "#/components/schemas/AddressType"
           description: Sender address for the payment.
+          example:
+            street: 221B Baker Street
+            city: London
+            postalCode: NW1 6XE
+            country: GB
         senderAccountNumber:
           description: "A unique identifier for the sender of the payment (maximum\
             \ of 17 characters). As an example, when the payment comes from a card\
             \ processor, this identifier may be set to the BIN followed by the last\
             \ four digits of the card used."
+          example: "4581133972"
           type: string
         tags:
           additionalProperties: true
@@ -24336,6 +24394,16 @@ components:
       - senderAccountNumber
       - senderAddress
       - senderName
+      type: object
+    CreateBatchReleasesData_relationships:
+      properties:
+        batchAccount:
+          $ref: "#/components/schemas/Relationship"
+        receiver:
+          $ref: "#/components/schemas/Relationship"
+      required:
+      - batchAccount
+      - receiver
       type: object
     GenerateBarcodeData_attributes:
       properties:
@@ -25194,7 +25262,6 @@ components:
       - direction
       - summary
       - surcharge
-      - tags
       type: object
     ATMTransaction_relationships:
       properties:
@@ -26618,6 +26685,62 @@ components:
           example:
             trackUserId: "1234"
           type: object
+      type: object
+    AuthorizedUser_attributes:
+      properties:
+        fullName:
+          allOf:
+          - $ref: "#/components/schemas/FullNameType"
+          description: Full name of the authorized user.
+        email:
+          description: The authorized user's email address.
+          type: string
+        phone:
+          allOf:
+          - $ref: "#/components/schemas/PhoneType"
+          description: The authorized user's phone number. This number will be used
+            for One Time Password (OTP) authentication.
+        createdAt:
+          description: The date the authorized user was created.
+          format: date-time
+          nullable: true
+          type: string
+        jwtSubject:
+          description: See this section for more information.
+          type: string
+        status:
+          description: Status of the authorized user.
+          type: string
+        evaluationStatus:
+          description: Evaluation status of the authorized user.
+          type: string
+        evaluationId:
+          description: Identifier of the evaluation.
+          nullable: true
+          type: string
+        alertId:
+          description: Identifier of the alert.
+          nullable: true
+          type: string
+        canConnectWithAuthVendor:
+          description: "Default is true. When set to false, the authorized user cannot\
+            \ authenticate through exchange networks such as Plaid. See Plaid Exchange\
+            \ for more information."
+          type: boolean
+      required:
+      - canConnectWithAuthVendor
+      - email
+      - evaluationStatus
+      - fullName
+      - phone
+      - status
+      type: object
+    AuthorizedUser_relationships:
+      properties:
+        customer:
+          $ref: "#/components/schemas/Relationship"
+        org:
+          $ref: "#/components/schemas/Relationship"
       type: object
     BusinessCustomer_attributes:
       properties:

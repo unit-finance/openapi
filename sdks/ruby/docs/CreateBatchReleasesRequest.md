@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **data** | [**CreateBatchReleasesData**](CreateBatchReleasesData.md) |  |  |
+| **data** | [**Array&lt;CreateBatchReleasesData&gt;**](CreateBatchReleasesData.md) |  |  |
 
 ## Example
 

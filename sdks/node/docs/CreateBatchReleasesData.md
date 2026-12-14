@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **string** |  | [default to undefined]
 **attributes** | [**CreateBatchReleasesDataAttributes**](CreateBatchReleasesDataAttributes.md) |  | [default to undefined]
+**relationships** | [**CreateBatchReleasesDataRelationships**](CreateBatchReleasesDataRelationships.md) |  | [default to undefined]
 
 ## Example
 
@@ -16,6 +17,7 @@ import { CreateBatchReleasesData } from '@unit-finance/unit-openapi-node-sdk';
 const instance: CreateBatchReleasesData = {
     type,
     attributes,
+    relationships,
 };
 ```
 

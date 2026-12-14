@@ -66,6 +66,9 @@ docs/AuthorizationCardFraudCase.md
 docs/AuthorizationCardFraudCaseAttributes.md
 docs/AuthorizationCardFraudCaseRelationships.md
 docs/AuthorizationRelationships.md
+docs/AuthorizedUser.md
+docs/AuthorizedUserAttributes.md
+docs/AuthorizedUserRelationships.md
 docs/AuthorizedUserType.md
 docs/AuthorizedUsersApi.md
 docs/BatchRelease.md
@@ -224,6 +227,7 @@ docs/CreateApprovedCreditLimitDecisionRequest.md
 docs/CreateBatchReleases201Response.md
 docs/CreateBatchReleasesData.md
 docs/CreateBatchReleasesDataAttributes.md
+docs/CreateBatchReleasesDataRelationships.md
 docs/CreateBatchReleasesRequest.md
 docs/CreateBookRepaymentData.md
 docs/CreateBookRepaymentDataAttributes.md
@@ -965,6 +969,9 @@ lib/unit_openapi_ruby_sdk/models/authorization_card_fraud_case.rb
 lib/unit_openapi_ruby_sdk/models/authorization_card_fraud_case_attributes.rb
 lib/unit_openapi_ruby_sdk/models/authorization_card_fraud_case_relationships.rb
 lib/unit_openapi_ruby_sdk/models/authorization_relationships.rb
+lib/unit_openapi_ruby_sdk/models/authorized_user.rb
+lib/unit_openapi_ruby_sdk/models/authorized_user_attributes.rb
+lib/unit_openapi_ruby_sdk/models/authorized_user_relationships.rb
 lib/unit_openapi_ruby_sdk/models/authorized_user_type.rb
 lib/unit_openapi_ruby_sdk/models/batch_release.rb
 lib/unit_openapi_ruby_sdk/models/batch_release_attributes.rb
@@ -1112,6 +1119,7 @@ lib/unit_openapi_ruby_sdk/models/create_approved_credit_limit_decision_request.r
 lib/unit_openapi_ruby_sdk/models/create_batch_releases201_response.rb
 lib/unit_openapi_ruby_sdk/models/create_batch_releases_data.rb
 lib/unit_openapi_ruby_sdk/models/create_batch_releases_data_attributes.rb
+lib/unit_openapi_ruby_sdk/models/create_batch_releases_data_relationships.rb
 lib/unit_openapi_ruby_sdk/models/create_batch_releases_request.rb
 lib/unit_openapi_ruby_sdk/models/create_book_repayment_data.rb
 lib/unit_openapi_ruby_sdk/models/create_book_repayment_data_attributes.rb

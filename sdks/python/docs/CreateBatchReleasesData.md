@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **type** | **str** |  | 
 **attributes** | [**CreateBatchReleasesDataAttributes**](CreateBatchReleasesDataAttributes.md) |  | 
+**relationships** | [**CreateBatchReleasesDataRelationships**](CreateBatchReleasesDataRelationships.md) |  | 
 
 ## Example
 
